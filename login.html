@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login - Reff Builders Supplier</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    function login(event) {
+      event.preventDefault();
+      let email = document.getElementById("email").value.trim();
+      let password = document.getElementById("password").value.trim();
+
+      if (email === "user@admin.co.za" && password === "admin") {
+        // Save login state
+        localStorage.setItem("loggedIn", "true");
+        alert("Login Successful! Welcome back.");
+        window.location.href = "order.html";
+      } else {
+        alert("Invalid Email or Password.");
+      }
+    }
+  </script>
+</head>
+<body>
+  <header>
+    <div class="nav container">
+      <div class="brand">Reff Builders Supplier</div>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="order.html">Order</a>
+        <a href="about.html">About</a>
+        <a class="active" href="login.html">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="login-section">
+      <h2>Login to Your Account</h2>
+      <form onsubmit="login(event)">
+        <fieldset>
+          <legend>Account Details</legend>
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="Enter your email" required>
+
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="Enter your password" required>
+        </fieldset>
+        <button type="submit" class="button">Login</button>
+      </form>
+
+      <div class="notice">
+        <p><small>Use <b>user@admin.co.za</b> and password <b>admin</b></small></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Reff Builders Supplier. All Rights Reserved.</p>
+  </footer>
+</body>
+</html>
